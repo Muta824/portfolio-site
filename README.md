@@ -13,7 +13,7 @@ npm run demo
 
 ターミナルに表示された URL を開きます。研究メモでは数式とコード、ブログでは図を確認できます。記事の **EN / JA** で同じ記事の翻訳に切り替わります。フォアグラウンドでは Ctrl+C、バックグラウンドで起動した場合は `npx astro preview stop` で終了します。
 
-- [プロフィール](src/lib/profile.ts)と[記事](examples/articles.json)はデモ用です。編集後はデモを再起動してください。
+- プロフィールは [src/lib/profile.ts](src/lib/profile.ts) で管理しています。デモでは[サンプル記事](examples/articles.json)を使用します。
 - デモは `dist/` を再生成します。Notion の同期キャッシュは変更しません。
 
 ## 記事が届くまで
