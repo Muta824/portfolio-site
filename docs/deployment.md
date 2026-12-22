@@ -4,7 +4,7 @@
 
 ## ビルド
 
-1. `wrangler.jsonc` の `name` を自分の Worker 名に変更します。初期値は例示用の `portfolio-example` です。
+1. `wrangler.jsonc` の `name` は `portfolio-site` です。別の Worker に配信する場合は、対象の Worker 名に変更します。
 2. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) で本番ブランチを `main` にして Preview Builds を無効にします。
 3. 次の値をビルド環境に設定します。デプロイコマンドの実行でサイトが配信されます。
 
