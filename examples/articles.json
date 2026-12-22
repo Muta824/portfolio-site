@@ -1,0 +1,53 @@
+{
+  "posts": [
+    {
+      "lang": "en",
+      "id": "00000000-0000-0000-0000-000000000012",
+      "articleId": "00000000-0000-0000-0000-000000000001",
+      "kind": "notes",
+      "title": "When does gradient descent oscillate?",
+      "topic": "Optimization",
+      "date": "2026-01-01",
+      "slug": "step-size",
+      "edited": "2026-01-01T00:00:00Z",
+      "body": "For $f(x)=x^2/2$, one step of gradient descent with learning rate $a$ gives\n\n$$\nx_{t+1}=(1-a)x_t\n$$\n\nStart at $x_0=4$. With $a=0.5$ the sequence is 4, 2, 1, 0.5. With $a=1.5$ it is 4, −2, 1, −0.5. Both runs halve the distance to zero at every step, but the second crosses zero each time.\n\n```python\nx = 4\nfor _ in range(3):\n    x = x - 1.5 * x\n    print(x)\n```"
+    },
+    {
+      "lang": "ja",
+      "id": "00000000-0000-0000-0000-000000000011",
+      "articleId": "00000000-0000-0000-0000-000000000001",
+      "kind": "notes",
+      "title": "勾配降下法はどんなときに振動するか",
+      "topic": "最適化",
+      "date": "2026-01-01",
+      "slug": "step-size",
+      "edited": "2026-01-01T00:00:00Z",
+      "body": "関数 $f(x)=x^2/2$ に対して、学習率 $a$ で勾配降下法を適用すると、更新式は次のようになります。\n\n$$\nx_{t+1}=(1-a)x_t\n$$\n\n初期値を $x_0=4$ とします。学習率が $0.5$ なら 4、2、1、0.5 と進み、$1.5$ なら 4、−2、1、−0.5 と進みます。どちらも原点までの距離は毎回半分になりますが、後者では毎回原点をまたぎます。\n\n```python\nx = 4\nfor _ in range(3):\n    x = x - 1.5 * x\n    print(x)\n```"
+    },
+    {
+      "lang": "en",
+      "id": "00000000-0000-0000-0000-000000000022",
+      "articleId": "00000000-0000-0000-0000-000000000002",
+      "kind": "blog",
+      "title": "Where does an article come from?",
+      "topic": "Web development",
+      "date": "2026-01-02",
+      "slug": "static-pages",
+      "edited": "2026-01-02T00:00:00Z",
+      "body": "Open a note in this demo and the browser receives a finished HTML page. Astro reads the example articles once during the build.\n\n```mermaid\nflowchart LR\n  JSON --> Astro --> HTML --> Browser\n```\n\nEdit the title in `examples/articles.json` and restart the demo to see the change."
+    },
+    {
+      "lang": "ja",
+      "id": "00000000-0000-0000-0000-000000000021",
+      "articleId": "00000000-0000-0000-0000-000000000002",
+      "kind": "blog",
+      "title": "記事はどこから届くのか",
+      "topic": "Web 開発",
+      "date": "2026-01-02",
+      "slug": "static-pages",
+      "edited": "2026-01-02T00:00:00Z",
+      "body": "このデモで研究メモを開くと、ブラウザには完成した HTML が届きます。Astro がサンプル記事を読み込むのはビルド時です。\n\n```mermaid\nflowchart LR\n  JSON --> Astro --> HTML --> Browser\n```\n\n`examples/articles.json` のタイトルを書き換えてデモを再起動すると、変更を確認できます。"
+    }
+  ],
+  "images": {}
+}

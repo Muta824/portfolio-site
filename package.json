@@ -1,0 +1,57 @@
+{
+  "name": "portfolio-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "demo": "npm run build -- --demo && npm run preview",
+    "dev": "node --env-file-if-exists=.env.local --import tsx scripts/server.ts",
+    "start": "node --env-file-if-exists=.env.local --import tsx scripts/server.ts --open",
+    "build": "node --import tsx scripts/build.ts",
+    "build:ci": "node --import tsx scripts/build.ts --notion",
+    "workers:check": "node --import tsx scripts/build.ts --dry-run",
+    "workers:deploy": "node --import tsx scripts/build.ts --deploy",
+    "check": "astro check",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "preview": "astro preview --host 127.0.0.1",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run format:check && npm run lint && npm run check && npm test"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "astro": "^7.5.2",
+    "ipaddr.js": "^2.5.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.1.1",
+    "mermaid": "^11.17.2",
+    "mime-types": "^3.0.2",
+    "oxc-transform-react": "^0.155.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "5.20261216.1",
+    "@eslint/js": "^10.0.1",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.76.0",
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,11 @@
+# Generated, downloaded and private content
+node_modules/
+.astro/
+.runtime/
+.tools/
+.wrangler/
+dist/
+snapshots/
+bridge/
+package-lock.json
+public/

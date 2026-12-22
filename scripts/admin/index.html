@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'"
+    />
+    <title>Notion の同期設定</title>
+    <link rel="stylesheet" href="/_sync/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="ホーム">
+        <svg width="40" height="36" viewBox="0 0 48 42" fill="none" aria-hidden="true">
+          <g stroke="#58416f" stroke-linejoin="round" stroke-width="2.2">
+            <path d="M3 29 15 18 30 23 44 29 31 39 16 34Z" fill="#fff" />
+            <path d="M3 22 15 11 30 16 44 22 31 33 16 28Z" fill="#dfd5f4" />
+            <path d="M3 15 16 4 30 10 44 15 31 26 16 21Z" fill="#b9a5e4" />
+            <path d="M3 15 16 4 30 10 44 15Q35 12 29 17Q23 22 16 21Z" fill="#f1eafa" />
+          </g>
+        </svg>
+      </a>
+      <nav aria-label="記事とサイト">
+        <a href="/">サイトを見る →</a>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Notion の同期設定</h1>
+        <span id="state" role="status">確認中</span>
+      </div>
+      <noscript>同期状況の表示には JavaScript が必要です。</noscript>
+      <p id="explain"></p>
+      <p id="error" role="alert" hidden></p>
+      <dl>
+        <div>
+          <dt>掲載記事</dt>
+          <dd id="count">—</dd>
+        </div>
+        <div>
+          <dt>サイトの最終更新</dt>
+          <dd id="updated">—</dd>
+        </div>
+        <div>
+          <dt>Notion の最終確認</dt>
+          <dd id="checked">—</dd>
+        </div>
+      </dl>
+      <section id="setup" hidden>
+        <h2>自動同期を始める</h2>
+        <p>
+          起動前に
+          <code>NOTION_DATA_SOURCE_ID</code> を設定してください。変更後はサーバーを再起動します。
+        </p>
+        <ol>
+          <li>
+            <strong>内部コネクションを作成</strong>
+            <p>
+              <a
+                href="https://app.notion.com/developers/connections"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Notion の開発者ポータル ↗</a
+              >
+              で「New connection」を選び、記事一覧のあるワークスペースに作成します。
+            </p>
+          </li>
+          <li>
+            <strong>記事一覧だけに読み取りを許可</strong>
+            <p>
+              「Configuration」でコンテンツの読み取りだけを有効にします。「Content access」→「Edit
+              access」で記事管理用のデータベースだけを選びます。
+            </p>
+          </li>
+          <li>
+            <strong><label for="token">読み取り用の API トークンを入力</label></strong>
+            <p>「Configuration」から内部コネクションのトークンをコピーし、下の欄に貼り付けます。</p>
+            <form id="connect" method="post" action="/_sync/connect" autocomplete="off">
+              <input type="hidden" name="csrf" value="__CSRF__" />
+              <div class="controls">
+                <input
+                  id="token"
+                  type="password"
+                  name="token"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  required
+                  disabled
+                  aria-describedby="privacy"
+                  placeholder="API トークン"
+                />
+                <button type="submit" disabled>自動同期を開始</button>
+              </div>
+              <p id="privacy" class="hint">
+                ローカルの同期サーバーは、トークンをメモリ内だけに保持し、Notion
+                の認証に使います。サーバーを再起動したら、もう一度入力してください。
+              </p>
+            </form>
+          </li>
+        </ol>
+      </section>
+      <section id="linked" hidden>
+        <h2>記事を更新する</h2>
+        <p>
+          Notion の本文を「掲載中」にすると、次の同期でローカルのサイトに反映されます。
+          「URL管理」列がある場合は、先に日本語版または英語版に本文を紐付けてください。
+          取り下げるときは本文を「下書き」に戻します。
+        </p>
+        <div class="controls">
+          <form method="post" action="/_sync/refresh">
+            <input type="hidden" name="csrf" value="__CSRF__" />
+            <button id="refresh" type="submit">今すぐ更新</button>
+          </form>
+          <form method="post" action="/_sync/disconnect">
+            <input type="hidden" name="csrf" value="__CSRF__" />
+            <button class="secondary" type="submit">接続解除</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>この画面での同期は、ローカルの表示だけを更新します。</span>
+      <a
+        href="https://developers.notion.com/guides/connections-and-tokens/internal-connections"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Notion 公式ガイド ↗</a
+      >
+    </footer>
+    <script src="/_sync/status.js" defer></script>
+  </body>
+</html>

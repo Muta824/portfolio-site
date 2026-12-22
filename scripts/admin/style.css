@@ -1,0 +1,265 @@
+:root {
+  --paper: #faf9f6;
+  --ink: #282430;
+  --text: #3b3844;
+  --quiet: #6a6373;
+  --violet: #603f84;
+  --line: #e2dee5;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    15px/1.85 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    'Hiragino Sans',
+    'Yu Gothic Medium',
+    'Meiryo',
+    sans-serif;
+  letter-spacing: 0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+header,
+main,
+footer {
+  width: min(740px, 100% - 44px);
+  margin-inline: auto;
+}
+header,
+nav,
+.heading,
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+header,
+.heading {
+  justify-content: space-between;
+}
+header {
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+header a {
+  display: flex;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+}
+a {
+  color: var(--violet);
+  text-decoration-color: #bbaacb;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  color: #402260;
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+main {
+  margin-block: clamp(26px, 5vw, 46px) 34px;
+}
+h1,
+h2,
+strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+h1,
+h2,
+p,
+dl,
+dd,
+ol {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 4.5vw, 32px);
+  line-height: 1.5;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.52;
+  margin-bottom: 16px;
+}
+#state {
+  font-size: 14px;
+  color: var(--quiet);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+#state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#state[data-tone='active'] {
+  color: #2c6b55;
+}
+#state[data-tone='busy'] {
+  color: var(--violet);
+}
+#state[data-tone='error'],
+#error {
+  color: #953e38;
+}
+#explain {
+  margin-top: 12px;
+  max-width: 45em;
+  text-wrap: pretty;
+}
+#error {
+  margin-top: 14px;
+  border-left: 3px solid #b86960;
+  padding-left: 14px;
+  overflow-wrap: anywhere;
+}
+dl {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr;
+  border-block: 1px solid var(--line);
+  margin-block: 23px 30px;
+  padding-block: 15px;
+  gap: 12px;
+}
+dt,
+.hint,
+footer {
+  font-size: 13px;
+  color: var(--quiet);
+}
+dd {
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 500;
+}
+ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+li {
+  counter-increment: step;
+  padding-left: 38px;
+  position: relative;
+}
+li + li {
+  margin-top: 16px;
+}
+li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 25px;
+  height: 25px;
+  line-height: 25px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ece6f4;
+  border-radius: 50%;
+  color: var(--violet);
+}
+li p {
+  font-size: 14px;
+}
+.controls {
+  margin-block: 10px;
+  gap: 12px;
+}
+input,
+button {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  min-height: 45px;
+}
+input[type='password'] {
+  flex: 1 1 180px;
+  min-width: 0;
+  border: 1px solid #bfb6c8;
+  background: #fff;
+  color: var(--ink);
+}
+button {
+  font-weight: 550;
+  color: white;
+  border: 1px solid transparent;
+  background: var(--violet);
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover {
+  background: #4a2d69;
+}
+button.secondary {
+  color: var(--violet);
+  background: transparent;
+  border-color: #c9bfd3;
+}
+button.secondary:hover {
+  background: #eee9f4;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.hint {
+  line-height: 1.75;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-block: 18px 32px;
+}
+@media (max-width: 590px) {
+  nav {
+    gap: 14px;
+  }
+  header a {
+    font-size: 13px;
+  }
+  header {
+    min-height: 67px;
+  }
+  dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  dd {
+    font-size: 15px;
+  }
+  #connect .controls > * {
+    flex: 1 1 100%;
+  }
+  li {
+    padding-left: 32px;
+  }
+}

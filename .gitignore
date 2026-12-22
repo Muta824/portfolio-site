@@ -1,0 +1,21 @@
+# Notion, credentials and local-only builds
+.env*
+!.env.example
+.runtime/
+.tools/
+snapshots/
+bridge/
+dist/
+.astro/
+.dev.vars*
+.wrangler/
+*.log
+# Dependencies, editor and prior Quarto tooling
+node_modules/
+.DS_Store
+__pycache__/
+.venv/
+*.pyc
+.quarto/
+_preview/
+_site/

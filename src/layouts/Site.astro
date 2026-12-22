@@ -1,0 +1,107 @@
+---
+import { sections } from '../lib/sections'
+import { author } from '../lib/profile'
+import { archivePath, homePath } from '../lib/paths'
+import type { Language, Row } from '../lib/types'
+import '../styles/site.css'
+
+interface Props {
+  title: string
+  page: 'front' | 'archive' | 'reading'
+  lang: Language
+  kind?: Row['kind']
+  alternate?: string
+}
+
+const { title, page, lang, kind, alternate } = Astro.props
+const en = lang === 'en'
+const home = en ? 'Home' : 'ホーム'
+const navigation = [{ kind: undefined, title: home }, ...sections[lang]]
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} – {author}</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+  </head>
+  <body class={page}>
+    <a class="skip" href="#main">
+      {en ? 'Skip to main content' : 'メインコンテンツにスキップ'}
+    </a>
+    <header class="site-header">
+      <nav aria-label={en ? 'Main navigation' : 'ウェブサイト'}>
+        <a class="brand" href={homePath(lang)}>
+          <img src="/assets/mark.svg" alt={`${author} ${home}`} width="40" height="36" />
+        </a>
+        <div class="nav-links">
+          {navigation.map((item) => (
+            <a
+              href={item.kind ? archivePath(lang, item.kind) : homePath(lang)}
+              aria-current={
+                (kind || page === 'front') && kind === item.kind
+                  ? page === 'reading'
+                    ? 'location'
+                    : 'page'
+                  : undefined
+              }
+            >
+              {item.title}
+            </a>
+          ))}
+        </div>
+        {alternate && (
+          <form action={alternate} method="get" class="language-form">
+            <button
+              type="submit"
+              class="language-switch"
+              aria-label={en ? 'Switch to Japanese' : '英語に切り替える'}
+            >
+              <span>EN</span>
+              <span>JA</span>
+            </button>
+          </form>
+        )}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <span>© {author}</span>
+      <a href="#">{en ? 'Back to top' : 'ページ上部へ'} ↑</a>
+    </footer>
+    <script>
+      const header = document.querySelector<HTMLElement>('.site-header')!
+      const languageForm = header.querySelector<HTMLFormElement>('.language-form')
+      if (languageForm) {
+        languageForm.addEventListener('submit', (event) => {
+          // Avoid the empty query a native GET form would append to the URL.
+          event.preventDefault()
+          window.location.assign(languageForm.action)
+        })
+
+        // Animate on arrival without delaying navigation or animating ordinary page loads.
+        const { navigation } = window as Window & {
+          navigation?: { activation: NavigationActivation | null }
+        }
+        const previous = navigation?.activation?.from?.url ?? document.referrer
+        if (previous === languageForm.action) languageForm.classList.add('switched')
+      }
+
+      let last = window.scrollY
+      window.addEventListener(
+        'scroll',
+        () => {
+          const now = Math.max(0, window.scrollY)
+          if (Math.abs(now - last) < 4 && now > header.offsetHeight) return
+          header.classList.toggle('hidden', now > header.offsetHeight && now > last)
+          last = now
+        },
+        { passive: true },
+      )
+    </script>
+  </body>
+</html>

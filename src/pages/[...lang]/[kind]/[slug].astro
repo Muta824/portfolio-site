@@ -1,0 +1,58 @@
+---
+import Site from '../../../layouts/Site.astro'
+import ArticleBody from '../../../components/ArticleBody.astro'
+import { sections, topicName } from '../../../lib/sections'
+import { articlePath, archivePath } from '../../../lib/paths'
+import { posts, translationPath } from '../../../lib/content'
+import type { Post } from '../../../lib/types'
+import 'katex/dist/katex.min.css'
+import '../../../styles/article.css'
+
+export function getStaticPaths() {
+  return posts.flatMap((post) => {
+    const { lang, kind, slug } = post
+    const alternate = translationPath(post)
+    const page = {
+      params: { lang: lang === 'en' ? undefined : lang, kind, slug },
+      props: { post, alternate },
+    }
+    // Preserve pre-i18n bookmarks without listing Japanese posts in English.
+    if (lang === 'ja' && !alternate) {
+      return [page, { params: { lang: undefined, kind, slug }, props: { post, legacy: true } }]
+    }
+    return [page]
+  })
+}
+
+interface Props {
+  post: Post
+  alternate?: string
+  legacy?: boolean
+}
+
+const { post, alternate, legacy } = Astro.props
+if (legacy) return Astro.redirect(articlePath(post), 302)
+const { lang, kind } = post
+const en = lang === 'en'
+const section = sections[lang].find((item) => item.kind === kind)
+if (!section) throw new Error('記事の種類が未定義です。')
+const back = en ? `← Back to ${section.title}` : `← ${section.title}一覧`
+const archive = archivePath(lang, kind)
+---
+
+<Site title={post.title} page="reading" lang={lang} kind={kind} alternate={alternate}>
+  <a class="back" href={archive}>
+    {back}
+  </a>
+  <article>
+    <header class="article-header">
+      <h1>{post.title}</h1>
+      <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+      <span>{topicName(post.topic, lang)}</span>
+    </header>
+    <ArticleBody lang={lang} blocks={post.blocks} />
+  </article>
+  <a class="back" href={archive}>
+    {back}
+  </a>
+</Site>

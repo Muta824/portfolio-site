@@ -1,0 +1,28 @@
+---
+import { articlePath } from '../lib/paths'
+import { topicName } from '../lib/sections'
+import type { Post } from '../lib/types'
+
+interface Props {
+  posts: Post[]
+  groupByTopic?: boolean
+}
+
+const { posts, groupByTopic = false } = Astro.props
+---
+
+<div class="entries">
+  {posts.map((post) => (
+    <a class="entry" href={articlePath(post)} hreflang={post.lang}>
+      <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+      <span class="name">{post.title}</span>
+      {groupByTopic ? (
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      ) : (
+        <span class="topic">{topicName(post.topic, post.lang)}</span>
+      )}
+    </a>
+  ))}
+</div>

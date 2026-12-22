@@ -1,0 +1,75 @@
+---
+import Site from '../../layouts/Site.astro'
+import Entries from '../../components/Entries.astro'
+import { sections } from '../../lib/sections'
+import { author, description, profile } from '../../lib/profile'
+import { archivePath, homePath, languages } from '../../lib/paths'
+import type { Language } from '../../lib/types'
+import { postsFor } from '../../lib/content'
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({
+    params: { lang: lang === 'en' ? undefined : lang },
+    props: { lang },
+  }))
+}
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const en = lang === 'en'
+const bio = profile[lang]
+const posts = postsFor(lang)
+const latest = sections[lang].map((section) => ({
+  ...section,
+  posts: posts.filter((post) => post.kind === section.kind).slice(0, 3),
+}))
+---
+
+<Site
+  title={en ? 'Home' : 'ホーム'}
+  lang={lang}
+  alternate={homePath(en ? 'ja' : 'en')}
+  page="front"
+>
+  <div class="intro">
+    <div lang="en">
+      <h1>{author}</h1>
+      {description.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+    <img src="/assets/surface.svg" alt={bio.alt} width="416" height="222" />
+  </div>
+  <section class="latest">
+    <div class="section-head">
+      <h2>{bio.heading}</h2>
+    </div>
+    <ul class="history">
+      {bio.history.map(({ period, text }) => (
+        <li>
+          <span class="period">{period}</span>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+  {latest.map(
+    ({ kind, title, posts }) =>
+      posts.length > 0 && (
+        <section class="latest">
+          <div class="section-head">
+            <h2>{title}</h2>
+            <a
+              href={archivePath(lang, kind)}
+              aria-label={en ? `View all ${title}` : `${title}をすべて見る`}
+            >
+              {en ? 'View all' : 'すべて見る'}&emsp;→
+            </a>
+          </div>
+          <Entries posts={posts} />
+        </section>
+      ),
+  )}
+</Site>

@@ -1,0 +1,206 @@
+.reading main {
+  max-width: 700px;
+  padding-top: 38px;
+  font-size: 17px;
+  line-height: 2;
+}
+.article-header {
+  margin: 18px 0 34px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 19px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 6px 20px;
+}
+.article-header h1 {
+  grid-column: 1/-1;
+  margin: 0;
+  line-height: 1.6;
+  letter-spacing: 0.006em;
+  text-wrap: balance;
+}
+.article-header span {
+  font-size: 13px;
+  color: var(--violet);
+  letter-spacing: 0.02em;
+}
+.back {
+  display: block;
+  font-size: 14px;
+  color: var(--violet);
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.back:last-child {
+  margin-top: 3.2rem;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.article-body :is(h1, h2) {
+  font-size: 23px;
+  margin: 1.8em 0 0.72em;
+  letter-spacing: 0.015em;
+}
+.article-body p {
+  margin: 0 0 1.3em;
+}
+.article-body figure {
+  margin: 28px 0;
+  text-align: center;
+}
+.article-body figcaption {
+  font-size: 14px;
+  color: var(--quiet);
+  margin-top: 14px;
+  line-height: 1.7;
+}
+.article-body img {
+  max-width: 100%;
+  height: auto;
+}
+.article-body figure img {
+  width: 100%;
+  max-width: 640px;
+  display: block;
+  margin: auto;
+}
+.article-body blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  color: var(--violet);
+  border-left: 0.25rem solid #af94c6;
+}
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.article-body :is(th, td) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.article-body code {
+  font: 0.875em/1.6 var(--mono);
+  background: #f0edf4;
+  border-radius: 0.2em;
+  padding: 0.12em 0.23em;
+}
+.article-body pre {
+  max-width: 100%;
+  overflow: auto;
+  position: relative;
+  padding: 16px 44px 16px 16px;
+  background: #f0edf4;
+  border-radius: 0.3em;
+}
+.article-body pre code {
+  font-size: 14px;
+  display: block;
+  padding: 0;
+  overflow-x: auto;
+}
+.copy-code {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--quiet);
+  background: #f0edf4;
+  cursor: pointer;
+  font-size: 12px;
+}
+.copy-code:is(:hover, :focus-visible) {
+  color: var(--violet);
+  background: var(--paper);
+}
+.code-block {
+  position: relative;
+}
+.mermaid {
+  margin-block: 1em;
+}
+.mermaid div:not(:empty) + pre {
+  display: none;
+}
+.mermaid pre {
+  padding: 0;
+  background: none;
+}
+.mermaid svg {
+  display: block;
+  margin: auto;
+  height: auto;
+}
+.references {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.equation {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.equation .katex-display {
+  grid-column: 2;
+}
+.equation-number {
+  justify-self: end;
+}
+.article-body .katex {
+  font-size: 1.14em;
+  letter-spacing: normal;
+  overflow-wrap: normal;
+}
+.article-body .katex-display {
+  margin: 0 0 1.3em;
+  padding: 0.55em 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.equation .katex-display {
+  margin: 0;
+}
+.article-body .katex-display > .katex {
+  font-size: 1.36em;
+}
+@media (max-width: 740px) {
+  .reading main {
+    font-size: 16px;
+    padding-top: 24px;
+  }
+  .article-header h1 {
+    font-size: 26px;
+  }
+  .article-body :is(h1, h2) {
+    font-size: 21px;
+  }
+  .article-body table {
+    font-size: 14px;
+  }
+  .article-body :is(th, td) {
+    padding: 10px 4px;
+  }
+  .article-body :is(th, td):first-child {
+    white-space: nowrap;
+  }
+  .article-body .katex-display > .katex {
+    font-size: 1.15em;
+  }
+}

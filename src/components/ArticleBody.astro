@@ -1,0 +1,29 @@
+---
+import type { ArticleBlock, Language } from '../lib/types'
+import CopyButton from './CopyButton'
+import Diagram from './Diagram'
+
+interface Props {
+  lang: Language
+  blocks: ArticleBlock[]
+}
+const { blocks, lang } = Astro.props
+---
+
+<div class="article-body">
+  {blocks.map((block, index) => {
+    if (block.type === 'mermaid') {
+      return <Diagram client:visible id={`diagram-${index}`} source={block.source} />
+    }
+    if (block.type === 'code') {
+      return (
+        <div class="code-block">
+          <pre><code class={block.language ? `language-${block.language}` : undefined}>{block.source}</code></pre>
+          <CopyButton lang={lang} client:visible source={block.source} />
+        </div>
+      )
+    }
+    // Only the Markdown renderer can create an HTML block. Raw HTML is disabled there.
+    return <Fragment set:html={block.html} />
+  })}
+</div>

@@ -1,0 +1,56 @@
+---
+import Site from '../../../layouts/Site.astro'
+import Entries from '../../../components/Entries.astro'
+import { sections, topicName } from '../../../lib/sections'
+import { archivePath, languages } from '../../../lib/paths'
+import type { Language } from '../../../lib/types'
+import { postsFor } from '../../../lib/content'
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    sections[lang].map((section) => ({
+      params: { lang: lang === 'en' ? undefined : lang, kind: section.kind },
+      props: { lang, section },
+    })),
+  )
+}
+
+interface Props {
+  lang: Language
+  section: (typeof sections)[Language][number]
+}
+
+const { section, lang } = Astro.props
+const en = lang === 'en'
+const byTopic = section.kind === 'notes'
+const groups = Map.groupBy(
+  postsFor(lang).filter((post) => post.kind === section.kind),
+  (post) => (byTopic ? topicName(post.topic, lang) : post.date.slice(0, 4)),
+)
+---
+
+<Site
+  title={section.title}
+  page="archive"
+  lang={lang}
+  kind={section.kind}
+  alternate={archivePath(en ? 'ja' : 'en', section.kind)}
+>
+  <h1>{section.title}</h1>
+  {groups.size === 0 && (
+    <p class="empty">{en ? 'No posts yet.' : 'まだ公開された記事はありません。'}</p>
+  )}
+  {byTopic && groups.size > 0 && (
+    <nav class="topic-links" aria-label={en ? 'Browse by topic' : 'テーマから探す'}>
+      {[...groups.keys()].map((label) => (
+        <a href={`#topic-${encodeURIComponent(label)}`}>{label}</a>
+      ))}
+    </nav>
+  )}
+  {[...groups].map(([label, posts]) => (
+    <section>
+      <h2 id={byTopic ? `topic-${label}` : undefined}>{byTopic || en ? label : `${label}年`}</h2>
+      <Entries posts={posts} groupByTopic={byTopic} />
+    </section>
+  ))}
+</Site>
