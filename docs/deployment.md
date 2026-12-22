@@ -17,6 +17,10 @@
 
 デプロイ時にスクリプトがデータソース ID と記事一覧のハッシュを Worker に渡します。ローカルで配信形式を確認する場合は、同期済みの状態でシェルに `NOTION_DATA_SOURCE_ID` を設定して `npm run workers:check` を実行します。これは Wrangler の dry-run です。
 
+### 自動デプロイの確認
+
+`main` への push 後、GitHub のコミットに付く Cloudflare のチェックからビルドを開きます。対象のコミットと本番で配信中のバージョンを照合し、英語版と日本語版の両方で記事を確認します。チェックが付かない場合は、GitHub App の許可対象と Worker の Git 接続先が同じリポジトリかを確認してください。
+
 ## 記事変更時の自動更新
 
 1. `main` 用の [Deploy Hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) を作成します。実行時の Secret として `NOTION_TOKEN` と `DEPLOY_HOOK_URL` を登録します。フックの URL をログや Git に残さないでください。
